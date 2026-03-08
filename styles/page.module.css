@@ -1,0 +1,255 @@
+/* ---------- PAGE BACKGROUND ---------- */
+
+.loginContainer{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#eef3ff,#ffffff);
+}
+
+
+/* ---------- LOGIN CARD ---------- */
+
+.loginCard{
+  width:360px;
+  background:white;
+  padding:32px;
+  border-radius:12px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.08);
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+
+/* ---------- LOGIN TITLE ---------- */
+
+.loginTitle{
+  font-size:24px;
+  font-weight:600;
+  text-align:center;
+  color:#222;
+}
+
+
+/* ---------- ERROR MESSAGE ---------- */
+
+.errorMsg{
+  color:#d32f2f;
+  font-size:14px;
+  text-align:center;
+  background:#fdeaea;
+  padding:8px;
+  border-radius:6px;
+}
+
+
+/* ---------- GOOGLE BUTTON ---------- */
+
+.googleBtn{
+  background:#4285f4;
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:6px;
+  font-weight:500;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+
+.googleBtn:hover{
+  background:#3367d6;
+}
+
+
+/* ---------- GUEST SECTION ---------- */
+
+.guestBox{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  border-top:1px solid #eee;
+  padding-top:16px;
+}
+
+
+/* ---------- INPUT FIELD ---------- */
+
+.input{
+  padding:10px;
+  border-radius:6px;
+  border:1px solid #dcdcdc;
+  font-size:14px;
+  outline:none;
+}
+
+.input:focus{
+  border-color:#4285f4;
+}
+
+
+/* ---------- COLOR PICKER ---------- */
+
+.guestBox input[type="color"]{
+  width:60px;
+  height:36px;
+  border:none;
+  cursor:pointer;
+}
+
+
+/* ---------- GUEST BUTTON ---------- */
+
+.guestBtn{
+  background:#2ecc71;
+  border:none;
+  color:white;
+  padding:10px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:500;
+  transition:.2s;
+}
+
+.guestBtn:hover{
+  background:#27ae60;
+}
+
+
+/* ---------- DASHBOARD HEADER ---------- */
+
+.dashboardHeader{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:18px;
+  border-bottom:1px solid #e6e6e6;
+  margin-bottom:24px;
+}
+
+.dashboardHeader h1{
+  font-size:26px;
+  font-weight:600;
+  color:#222;
+}
+
+
+/* ---------- RIGHT HEADER AREA ---------- */
+
+.headerRight{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+
+/* ---------- PROFILE ICON ---------- */
+
+.profileIcon{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #f1f1f1;
+}
+
+
+/* ---------- GUEST AVATAR ---------- */
+
+.guestAvatar{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:600;
+  font-size:16px;
+}
+
+
+/* ---------- LOGOUT BUTTON ---------- */
+
+.logoutBtn{
+  background:#e53935;
+  color:white;
+  border:none;
+  padding:8px 16px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:500;
+  transition:.2s;
+}
+
+.logoutBtn:hover{
+  background:#c62828;
+}
+
+
+/* ---------- LOGOUT POPUP OVERLAY ---------- */
+
+.logoutPopup{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+}
+
+
+/* ---------- POPUP BOX ---------- */
+
+.popupBox{
+  background:white;
+  padding:26px;
+  border-radius:10px;
+  text-align:center;
+  width:300px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.15);
+}
+
+.popupBox p{
+  font-size:16px;
+  color:#333;
+}
+
+
+/* ---------- POPUP BUTTONS ---------- */
+
+.popupButtons{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-top:18px;
+}
+
+
+/* ---------- CONFIRM BUTTON ---------- */
+
+.confirmBtn{
+  background:#e53935;
+  color:white;
+  border:none;
+  padding:7px 14px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+
+/* ---------- CANCEL BUTTON ---------- */
+
+.cancelBtn{
+  background:#d6d6d6;
+  border:none;
+  padding:7px 14px;
+  border-radius:5px;
+  cursor:pointer;
+}

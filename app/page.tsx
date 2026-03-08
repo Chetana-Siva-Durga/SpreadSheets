@@ -1,65 +1,238 @@
-import Image from "next/image";
+"use client"
+
+import { useEffect, useState } from "react"
+import {
+  onAuthStateChanged,
+  User,
+  setPersistence,
+  browserSessionPersistence
+} from "firebase/auth"
+
+import { auth } from "@/lib/firebase"
+import { loginWithGoogle, loginAsGuest, logout } from "@/lib/auth"
+
+import SpreadsheetList from "@/components/SpreadsheetList"
+
+import styles from "@/styles/page.module.css"
 
 export default function Home() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+  const [user, setUser] = useState<User | null>(null)
+  const [loading, setLoading] = useState(true)
+
+  const [name, setName] = useState("")
+  const [color, setColor] = useState("#ff0000")
+  const [loggingIn, setLoggingIn] = useState(false)
+
+  const [error, setError] = useState("")
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false)
+
+  /* ---------------- AUTH CHECK ---------------- */
+
+  useEffect(() => {
+
+    setPersistence(auth, browserSessionPersistence)
+
+    const unsub = onAuthStateChanged(auth, (u) => {
+      setUser(u)
+      setLoading(false)
+    })
+
+    return () => unsub()
+
+  }, [])
+
+  if (loading) return null
+
+
+  /* ---------------- LOGIN HANDLERS ---------------- */
+
+  const handleGoogle = async () => {
+
+    if (loggingIn) return
+
+    setLoggingIn(true)
+
+    try {
+      await loginWithGoogle()
+    } catch (err) {
+      console.error(err)
+    }
+
+    setLoggingIn(false)
+  }
+
+
+  const handleGuest = async () => {
+
+    if (!name) {
+      setError("Please enter your name and choose your profile color")
+      return
+    }
+
+    setError("")
+
+    await loginAsGuest()
+
+    localStorage.setItem("guestName", name)
+    localStorage.setItem("guestColor", color)
+  }
+
+
+  const handleLogout = async () => {
+    await logout()
+    setShowLogoutConfirm(false)
+  }
+
+
+  /* ---------------- LOGIN PAGE ---------------- */
+
+  if (!user) {
+
+    return (
+
+      <div className={styles.loginContainer}>
+
+        <div className={styles.loginCard}>
+
+          <div className={styles.loginTitle}>
+            Spreadsheet Login
+          </div>
+
+          {error && (
+            <p className={styles.errorMsg}>
+              {error}
+            </p>
+          )}
+
+          <button
+            onClick={handleGoogle}
+            className={styles.googleBtn}
+            disabled={loggingIn}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            {loggingIn ? "Opening..." : "Login with Google"}
+          </button>
+
+          <div className={styles.guestBox}>
+
+            <input
+              placeholder="Your Name"
+              value={name}
+              onChange={(e)=>setName(e.target.value)}
+              className={styles.input}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <input
+              type="color"
+              value={color}
+              onChange={(e)=>setColor(e.target.value)}
+            />
+
+            <button
+              onClick={handleGuest}
+              className={styles.guestBtn}
+            >
+              Continue as Guest
+            </button>
+
+          </div>
+
         </div>
-      </main>
+
+      </div>
+
+    )
+  }
+
+
+  /* ---------------- DASHBOARD ---------------- */
+
+  return (
+
+    <div className="p-8">
+
+      <div className={styles.dashboardHeader}>
+
+        <h1 className="text-3xl font-bold">
+          Spreadsheet Dashboard
+        </h1>
+
+        <div className={styles.headerRight}>
+
+          {/* Profile Icon */}
+
+          {user?.photoURL ? (
+
+            <img
+              src={user.photoURL}
+              alt="profile"
+              className={styles.profileIcon}
+            />
+
+          ) : (
+
+            <div
+              className={styles.guestAvatar}
+              style={{
+                backgroundColor:
+                  localStorage.getItem("guestColor") || "#666"
+              }}
+            >
+              {(localStorage.getItem("guestName") || "G")[0].toUpperCase()}
+            </div>
+
+          )}
+
+          <button
+            onClick={()=>setShowLogoutConfirm(true)}
+            className={styles.logoutBtn}
+          >
+            Logout
+          </button>
+
+        </div>
+
+      </div>
+
+
+      {/* Logout Confirmation Popup */}
+
+      {showLogoutConfirm && (
+
+        <div className={styles.logoutPopup}>
+
+          <div className={styles.popupBox}>
+
+            <p>Are you sure you want to logout?</p>
+
+            <div className={styles.popupButtons}>
+
+              <button
+                onClick={handleLogout}
+                className={styles.confirmBtn}
+              >
+                Yes
+              </button>
+
+              <button
+                onClick={()=>setShowLogoutConfirm(false)}
+                className={styles.cancelBtn}
+              >
+                Cancel
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      )}
+
+
+      <SpreadsheetList />
+
     </div>
-  );
+
+  )
 }
